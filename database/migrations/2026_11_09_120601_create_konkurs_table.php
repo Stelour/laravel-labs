@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('naimenovanie', 255);
             $table->date('data_provedeniya');
+            $table->timestamps();
         });
     }
 

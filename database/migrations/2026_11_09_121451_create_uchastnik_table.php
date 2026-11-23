@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreignId('id_konkursa')->constrained('konkurs')->cascadeOnDelete();
 
             $table->string('naimenovanie_konkursnoy_raboty', 255);
+            $table->timestamps();
         });
     }
 

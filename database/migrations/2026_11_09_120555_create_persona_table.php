@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('fio', 255);
             $table->date('data_rozhdeniya');
+            $table->timestamps();
         });
     }
 

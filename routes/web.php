@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\KonkursController;
+use App\Http\Controllers\KriteriyController;
+use App\Http\Controllers\PersonaController;
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -9,3 +13,11 @@ Route::get('/', function () {
 Route::get('/hello', function () {
     return view('hello', ['title' => 'Hello!']);
 });
+
+Route::get('/konkurs', [KonkursController::class, 'index']);
+Route::get('/konkurs/{id}', [KonkursController::class, 'show']);
+
+Route::get('/kriteriy', [KriteriyController::class, 'index']);
+Route::get('/kriteriy/{id}', [KriteriyController::class, 'show']);
+
+Route::get('/persona/{id}', [PersonaController::class, 'show']);

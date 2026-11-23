@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('naimenovanie_kriteriya', 255);
             
             $table->decimal('maksimalnyy_ball', 5, 2);
+            $table->timestamps();
         });
     }
 

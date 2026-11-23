@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>609-42</title>
+</head>
+<body>
+    <h2>Список критериев</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>ID конкурса</th>
+            <th>Наименование</th>
+            <th>Максимальный балл</th>
+        </tr>
+        @foreach ($kriteriy as $kk)
+            <tr>
+                <td>{{ $kk->id }}</td>
+                <td>{{ $kk->id_konkursa }}</td>
+                <td>{{ $kk->naimenovanie_kriteriya }}</td>
+                <td>{{ $kk->maksimalnyy_ball }}</td>
+            </tr>
+        @endforeach
+    </table>
+</body>
+</html>

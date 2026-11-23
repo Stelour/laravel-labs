@@ -21,6 +21,7 @@ return new class extends Migration
             $table->foreignId('id_kriteriya')->constrained('kriteriy')->cascadeOnDelete();
 
             $table->decimal('ball', 5, 2);
+            $table->timestamps();
         });
     }
 

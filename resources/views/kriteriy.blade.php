@@ -7,12 +7,14 @@
 </head>
 <body>
     <h2>Список критериев</h2>
+    <a href="{{ url('kriteriy/create') }}">Добавить критерий</a>
     <table border="1">
         <tr>
             <th>ID</th>
             <th>ID конкурса</th>
             <th>Наименование</th>
             <th>Максимальный балл</th>
+            <th>Действия</th>
         </tr>
         @foreach ($kriteriy as $kk)
             <tr>
@@ -20,6 +22,10 @@
                 <td>{{ $kk->id_konkursa }}</td>
                 <td>{{ $kk->naimenovanie_kriteriya }}</td>
                 <td>{{ $kk->maksimalnyy_ball }}</td>
+                <td>
+                    <a href="{{ url('kriteriy/destroy/'.$kk->id) }}">Удалить</a>
+                    <a href="{{ url('kriteriy/edit/'.$kk->id) }}">Редактировать</a>
+                </td>
             </tr>
         @endforeach
     </table>

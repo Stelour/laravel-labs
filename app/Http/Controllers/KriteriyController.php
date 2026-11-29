@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Kriteriy;
+use App\Models\Konkurs;
 
 class KriteriyController extends Controller
 {
@@ -22,7 +23,9 @@ class KriteriyController extends Controller
      */
     public function create()
     {
-        //
+        return view('kriteriy_create', [
+            'konkursy' => Konkurs::all()
+        ]);
     }
 
     /**
@@ -30,7 +33,17 @@ class KriteriyController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'naimenovanie_kriteriya' => 'required|max:255',
+            'maksimalnyy_ball' => 'required|integer',
+            'id_konkursa' => 'integer'
+        ]);
+        $kriteriy = new Kriteriy();
+        $kriteriy->naimenovanie_kriteriya = $validated['naimenovanie_kriteriya'];
+        $kriteriy->maksimalnyy_ball = $validated['maksimalnyy_ball'];
+        $kriteriy->id_konkursa = $validated['id_konkursa'];
+        $kriteriy->save();
+        return redirect('/kriteriy');
     }
 
     /**
@@ -48,7 +61,10 @@ class KriteriyController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return view('kriteriy_edit', [
+            'kriteriy' => Kriteriy::all()->where('id', $id)->first(),
+            'konkursy' => Konkurs::all()
+        ]);
     }
 
     /**
@@ -56,7 +72,17 @@ class KriteriyController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validated = $request->validate([
+            'naimenovanie_kriteriya' => 'required|max:255',
+            'maksimalnyy_ball' => 'required|integer',
+            'id_konkursa' => 'integer'
+        ]);
+        $kriteriy = Kriteriy::all()->where('id', $id)->first();
+        $kriteriy->naimenovanie_kriteriya = $validated['naimenovanie_kriteriya'];
+        $kriteriy->maksimalnyy_ball = $validated['maksimalnyy_ball'];
+        $kriteriy->id_konkursa = $validated['id_konkursa'];
+        $kriteriy->save();
+        return redirect('/kriteriy');
     }
 
     /**
@@ -64,6 +90,7 @@ class KriteriyController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        Kriteriy::destroy($id);
+        return redirect('/kriteriy');
     }
 }

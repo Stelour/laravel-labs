@@ -18,6 +18,13 @@ Route::get('/konkurs', [KonkursController::class, 'index']);
 Route::get('/konkurs/{id}', [KonkursController::class, 'show']);
 
 Route::get('/kriteriy', [KriteriyController::class, 'index']);
+
+Route::get('/kriteriy/create', [KriteriyController::class, 'create']);
+Route::post('/kriteriy', [KriteriyController::class, 'store']);
+Route::get('/kriteriy/edit/{id}', [KriteriyController::class, 'edit']);
+Route::post('/kriteriy/update/{id}', [KriteriyController::class, 'update']);
+Route::get('/kriteriy/destroy/{id}', [KriteriyController::class, 'destroy']);
+
 Route::get('/kriteriy/{id}', [KriteriyController::class, 'show']);
 
 Route::get('/persona/{id}', [PersonaController::class, 'show']);

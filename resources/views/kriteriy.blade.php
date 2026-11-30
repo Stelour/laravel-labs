@@ -29,5 +29,6 @@
             </tr>
         @endforeach
     </table>
+    {{ $kriteriy->links() }}
 </body>
 </html>

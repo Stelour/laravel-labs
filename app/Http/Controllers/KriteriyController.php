@@ -11,10 +11,11 @@ class KriteriyController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $perpage = $request->perpage ?? 2;
         return view('kriteriy', [
-            'kriteriy' => Kriteriy::all()
+            'kriteriy' => Kriteriy::paginate($perpage)->withQueryString()
         ]);
     }
 

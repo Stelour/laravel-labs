@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Kriteriy;
 use App\Models\Konkurs;
+use Illuminate\Support\Facades\Gate;
 
 class KriteriyController extends Controller
 {
@@ -73,6 +74,10 @@ class KriteriyController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        if (!Gate::allows('update-kriteriy', Kriteriy::all()->where('id', $id)->first())) {
+            return redirect('/error')->with('message', 'У вас нет разрешения на редактирование критерия номер ' . $id);
+        }
+
         $validated = $request->validate([
             'naimenovanie_kriteriya' => 'required|max:255',
             'maksimalnyy_ball' => 'required|integer',
@@ -91,6 +96,10 @@ class KriteriyController extends Controller
      */
     public function destroy(string $id)
     {
+        if (!Gate::allows('destroy-kriteriy', Kriteriy::all()->where('id', $id)->first())) {
+            return redirect('/error')->with('message', 'У вас нет разрешения на удаление критерия номер ' . $id);
+        }
+
         Kriteriy::destroy($id);
         return redirect('/kriteriy');
     }

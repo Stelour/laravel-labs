@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\KonkursController;
 use App\Http\Controllers\KriteriyController;
 use App\Http\Controllers\PersonaController;
+use App\Http\Controllers\LoginController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,12 +20,20 @@ Route::get('/konkurs/{id}', [KonkursController::class, 'show']);
 
 Route::get('/kriteriy', [KriteriyController::class, 'index']);
 
-Route::get('/kriteriy/create', [KriteriyController::class, 'create']);
-Route::post('/kriteriy', [KriteriyController::class, 'store']);
-Route::get('/kriteriy/edit/{id}', [KriteriyController::class, 'edit']);
-Route::post('/kriteriy/update/{id}', [KriteriyController::class, 'update']);
-Route::get('/kriteriy/destroy/{id}', [KriteriyController::class, 'destroy']);
+Route::get('/kriteriy/create', [KriteriyController::class, 'create'])->middleware('auth');
+Route::post('/kriteriy', [KriteriyController::class, 'store'])->middleware('auth');
+Route::get('/kriteriy/edit/{id}', [KriteriyController::class, 'edit'])->middleware('auth');
+Route::post('/kriteriy/update/{id}', [KriteriyController::class, 'update'])->middleware('auth');
+Route::get('/kriteriy/destroy/{id}', [KriteriyController::class, 'destroy'])->middleware('auth');
 
 Route::get('/kriteriy/{id}', [KriteriyController::class, 'show']);
 
 Route::get('/persona/{id}', [PersonaController::class, 'show']);
+
+Route::get('/login', [LoginController::class, 'login'])->name('login');
+Route::get('/logout', [LoginController::class, 'logout']);
+Route::post('/auth', [LoginController::class, 'authenticate']);
+
+Route::get('/error', function () {
+    return view('error', ['message' => session('message')]);
+});

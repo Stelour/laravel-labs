@@ -45,7 +45,9 @@ class KriteriyController extends Controller
         $kriteriy->maksimalnyy_ball = $validated['maksimalnyy_ball'];
         $kriteriy->id_konkursa = $validated['id_konkursa'];
         $kriteriy->save();
-        return redirect('/kriteriy');
+        return redirect('/kriteriy')->withErrors([
+            'success' => 'Критерий ' . $kriteriy->naimenovanie_kriteriya . ' успешно добавлен',
+        ]);
     }
 
     /**
@@ -88,7 +90,9 @@ class KriteriyController extends Controller
         $kriteriy->maksimalnyy_ball = $validated['maksimalnyy_ball'];
         $kriteriy->id_konkursa = $validated['id_konkursa'];
         $kriteriy->save();
-        return redirect('/kriteriy');
+        return redirect('/kriteriy')->withErrors([
+            'success' => 'Критерий ' . $kriteriy->naimenovanie_kriteriya . ' успешно отредактирован',
+        ]);
     }
 
     /**
@@ -101,6 +105,8 @@ class KriteriyController extends Controller
         }
 
         Kriteriy::destroy($id);
-        return redirect('/kriteriy');
+        return redirect('/kriteriy')->withErrors([
+            'success' => 'Критерий успешно удалён/',
+        ]);
     }
 }

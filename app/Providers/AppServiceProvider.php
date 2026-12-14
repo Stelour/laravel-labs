@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Paginator::defaultView('pagination::bootstrap-3');
+        Paginator::defaultView('pagination::bootstrap-5');
 
         Gate::define('destroy-kriteriy', function (User $user, Kriteriy $kriteriy) {
             return $user->is_admin OR $kriteriy->maksimalnyy_ball < 10;

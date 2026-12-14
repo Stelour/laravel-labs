@@ -79,6 +79,18 @@
                             <span class="page-link" aria-hidden="true">&rsaquo;</span>
                         </li>
                     @endif
+                    
+                    <form class="d-flex align-items-center gap-2 ms-3" method="get" action="{{ url('kriteriy') }}">
+                    <label>Элементов на странице:</label>
+
+                    <select class="form-select w-auto" name="perpage">
+                        <option value="2" @if($paginator->perPage() == 2) selected @endif>2</option>
+                        <option value="3" @if($paginator->perPage() == 3) selected @endif>3</option>
+                        <option value="4" @if($paginator->perPage() == 4) selected @endif>4</option>
+                    </select>
+
+                    <input class="btn btn-primary" type="submit" value="Изменить">
+                </form>
                 </ul>
             </div>
         </div>

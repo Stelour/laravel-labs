@@ -8,7 +8,7 @@ use App\Http\Controllers\PersonaController;
 use App\Http\Controllers\LoginController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/kriteriy');
 });
 
 Route::get('/hello', function () {
@@ -35,5 +35,5 @@ Route::get('/logout', [LoginController::class, 'logout']);
 Route::post('/auth', [LoginController::class, 'authenticate']);
 
 Route::get('/error', function () {
-    return view('error', ['message' => session('message')]);
+    return view('error_page', ['message' => session('message')]);
 });
